@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>続きを書くページ</title>
+</head>
+<body>
+	<div style="width:70%; margin: 0 auto;">
+		
+	<form th:action="@{/save/detail}" th:object="${novelForm}" method="post">
+		<input type="hidden" th:field="*{id}">
+		<input type="hidden" th:field="*{nId}">
+		<table>
+
+			<tr>
+				<th>名前</th>
+				<td>
+					<input type="text" th:field="*{named}">
+				</td>
+			</tr>
+
+			<tr>
+				<th>小説内容</th>
+				<td><textarea rows="15" cols="60" th:field="*{txt}"></textarea></td>
+			</tr>
+			<tr>
+				<th>編集用pass</th>
+				<td><input type="password" th:field="*{pass}"></td>
+			</tr>
+		</table>
+
+		<input type="submit" value="続きを投稿する">
+		
+	</form>
+	<span th:text="${error}" style="color:red;">メッセージ</span><br>
+	<a th:href="@{/list}">小説一覧ページへ</a>
+	</div>
+</body>
+</html>

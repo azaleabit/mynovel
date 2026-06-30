@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>編集一覧</title>
+	<style>
+		body{
+			color: #000;
+			background-color: #bfd1b8;
+			margin: 0px;
+			letter-spacing:0.02em; 
+		}
+		a:link{
+			color: #000;
+			padding:0px;
+			display: inline-block;
+			background-color: white;
+			background-image: repeating-linear-gradient(60deg, transparent 0 2px, #a0ff5c 2px 6px);
+			background-repeat: no-repeat;
+			background-size: 100% 15px;
+			background-position: left 0 bottom 0px;
+			border-radius: 5px;
+		}
+		a:hover{
+			color: #000;
+			padding:0px;
+			display: inline-block;
+			background-color: white;
+			background-image: repeating-linear-gradient(60deg, transparent 0 2px, #d9d9ff 2px 6px);
+			background-repeat: no-repeat;
+			background-size: 110% 15px;
+			background-position: left 0 bottom 0px;
+			border-radius: 5px;
+		}
+		a:visited{
+			color:#000;
+			text-decoration: double 1px;
+		}
+
+		div{ 
+			text-align: left; 
+			line-height: 150%;
+			letter-spacing:0.06em; 
+			margin-top:10px;
+			margin-bottom:10px;
+			margin-right:auto;
+			margin-left:auto;
+			width :75%;
+		}
+		.txt{
+			background-color:#f1f5e1;
+			padding: 25px;
+			border-radius: 20px;
+		}
+		hr{
+			border: none;
+			height:32px;
+			width: 88%;
+			background-image: url("../img/lace2.png");
+			background-repeat: no-repeat;
+			background-position: center;
+			margin-top:30px;
+			margin-bottom:30px;
+		}
+
+		table{
+			border: #000 1px;
+			border-radius: 20px;
+			background-color: #f1f5e1;
+			margin-top:10px;
+			margin-bottom:10px;
+			margin-left:auto;
+			margin-right:auto;
+			width: 70%;
+		}
+		th, td {
+		  padding: 0.5em;
+		  text-align: left;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="txt">
+		<span style="font-size: 170%;">
+		タイトル：　[[${novellist.title}]] <br>発案者　：　[[${novellist.named}]] <br>
+		</span>
+		<span style=" color: blue;" colspan="1" th:if="${novellist.monopory == true}">
+		！みんなで書くモード</span>
+		<span style="color: red;" colspan="1" th:if="${novellist.monopory == false}">
+		！孤高モード</span>
+	</div>
+	
+	<br>
+	
+	<span th:text="${message}" style="color:red;">メッセージ</span>
+	<span th:text="${error}" style="color:red;">メッセージ</span>
+	
+	<div class="txt">
+		あらすじ：<br>
+		[[${novellist.main}]]
+	</div>
+	
+	
+	<div style="text-align: center;">
+	<a th:href="@{/update/check/{id}(id=${novellist.id})}"
+		th:if="${not #strings.isEmpty(novellist.pass)}">タイトル・あらすじを編集</a><br>
+
+		<a th:href="@{/write/detail/{id}(id=${novellist.id})}" th:if="${novellist.monopory == true}">続きを書く</a>
+		<a th:href="@{/write/check/{id}(id=${novellist.id})}" th:if="${novellist.monopory == false}">続きを書く</a>
+	</div>
+	<hr>
+
+	<table th:each="toukou : ${novellist.details}">
+		<tr>
+			<th class="named" colspan="4">
+				書いた人：[[${toukou.named}]]
+			</th>
+
+			
+		</tr>
+		<tr>
+			<td style="text-align: left;" colspan="4">
+				[[${toukou.txt}]]　……
+			</td>
+		</tr>
+		
+		<tr>
+			<td style="text-align: left;" colspan="2">
+				作：[[${#temporals.format(toukou.create_date, 'yyyy/MM/dd HH:mm:ss')}]]　　
+				更：[[${#temporals.format(toukou.updated, 'yyyy/MM/dd HH:mm:ss')}]]
+			</td>
+			
+			<td>
+			<a th:href="@{/update/check/detail/{id}(id=${toukou.id})}" 
+				th:if="${not #strings.isEmpty(toukou.pass)}" 
+				sec:authorize="!hasAuthority('ADMIN')">編集</a>	
+			<a th:href="@{/editform/detail/{id}(id=${toukou.id})}" sec:authorize="hasAuthority('ADMIN')">編集</a>　
+			</td>
+			<td>
+			<form th:action="@{/delete/check/detail/{id}(id=*{toukou.id})}" method="get">
+				<!-- pass設定時のみ -->
+			<input type="submit" value="削除" sec:authorize="!hasAuthority('ADMIN')" th:if="${not #strings.isEmpty(toukou.pass)}">
+			</form>
+						
+			<form th:action="@{/delete/detail/{id}(id=${toukou.id})}" method="get">
+				<!-- 管理者のみ-->
+			<input type="submit" value="削除" sec:authorize="hasAuthority('ADMIN')">
+			</form>
+			</td>
+		</tr>
+	</table>
+	
+	<hr>
+		<div style="text-align: center;"><a th:href="@{/list}">小説一覧ページへ</a></div>
+</body>
+</html>

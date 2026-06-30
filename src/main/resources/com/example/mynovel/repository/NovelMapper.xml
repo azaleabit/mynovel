@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mynovel.repository.NovelMapper">
+	
+	<resultMap id="NovelWithDetailsResultMap" type="com.example.mynovel.entity.Novel">
+    <id property="id" column="n_id" /> 
+    <result property="title" column="n_title" /> 
+    <result property="named" column="n_named" />
+    <result property="main" column="n_main" />
+    <result property="create_date" column="n_create_date" />
+    <result property="updated" column="n_updated" />
+	<result property="pass" column="n_pass" />
+	<result property="monopory" column="n_monopory" />
+    
+    <collection property="details" ofType="com.example.mynovel.entity.Detail">
+        <id property="id" column="d_id" /> 
+        <result property="novels_id" column="novels_id" /> 
+        <result property="named" column="d_named" />
+        <result property="txt" column="d_txt" />
+        <result property="create_date" column="d_create_date" />
+        <result property="updated" column="d_updated" />
+		<result property="pass" column="d_pass" />
+        </collection>
+</resultMap>
+<!-- Detailを返す用のresultMap -->
+<resultMap id="DetailResultMap" type="com.example.mynovel.entity.Detail">
+	<id property="id" column="detail_id" />
+	<result property="novels_id" column="novels_id" />
+	<result property="named" column="named" />
+	<result property="txt" column="txt" />
+	<result property="create_date" column="create_date" />
+	<result property="updated" column="updated" />
+	<result property="pass" column="pass" />
+</resultMap>
+
+
+    <!--  Emoteエンティティ関連付け  -->
+    
+	<!--  全ての小説（タイトル単位）を取得 -->
+	<select id="selectAll" resultMap="NovelWithDetailsResultMap">
+		SELECT 
+        n.id AS n_id, n.title AS n_title, n.named AS n_named, n.main AS n_main, 
+        n.create_date AS n_create_date, n.updated AS n_updated, n.pass AS n_pass, n.monopory AS n_monopory
+    FROM novels n
+    LEFT JOIN details d ON n.id = d.novels_id 
+    ORDER BY d.updated DESC
+
+	</select>
+	
+	<select id="selectTitle" resultType="com.example.mynovel.entity.Novel">
+	SELECT id, title, named, main, create_date, pass FROM novels WHERE id = #{id};
+	</select>
+	
+	<!--  指定されたIDに対応するタイトル単位の小説を全取得 editlist用-->
+	<select id="selectById" resultMap="NovelWithDetailsResultMap">
+    SELECT 
+        n.id AS n_id, n.title AS n_title, n.named AS n_named, n.main AS n_main, 
+        n.create_date AS n_create_date, n.updated AS n_updated, n.pass AS n_pass, n.monopory AS n_monopory,
+        d.id AS d_id, d.novels_id, d.named AS d_named, LEFT(d.txt, 100) AS d_txt, 
+        d.create_date AS d_create_date, d.updated AS d_updated, d.pass AS d_pass
+    FROM novels n
+    LEFT JOIN details d ON n.id = d.novels_id 
+    WHERE n.id = #{id}
+    ORDER BY d.id ASC
+	</select>
+	
+	<!-- 指定された投稿単位の小説を取得 -->
+	<select id="selectByDetailId" resultMap="DetailResultMap">
+	SELECT d.id AS detail_id, n.id AS nId, d.named, d.txt, d.pass FROM details d
+	INNER JOIN novels n ON n.id = d.novels_id WHERE d.id = #{id};
+	</select>
+	
+	<!-- TOPページ用　タイトル、書き込まれた小説行頭50字程度表示 -->
+	<select id="topText" resultType="com.example.mynovel.dto.TopNovel">
+	SELECT n.id, n.title, LEFT(d.txt, 50) AS ss, d.updated
+	FROM details d INNER JOIN novels n ON n.id = d.novels_id 
+	ORDER BY d.create_date DESC LIMIT 1;
+	</select>
+	
+	<!-- 書き込まれた小説行頭100字程度表示 -->
+	<select id="editText" resultType="com.example.mynovel.dto.TopNovel">
+	SELECT LEFT(d.txt, 100), d.named, d.create_date, d.updated AS ss FROM details d 
+	INNER JOIN novels n ON n.id = d.novels_id WHERE d.id= #{id};
+	</select>
+	
+	<!--  タイトル投稿 -->
+	<insert id="insertTitle" useGeneratedKeys="true" keyProperty="id">
+	INSERT INTO novels (title, named, main, create_date, updated, pass, monopory) 
+	VALUES(#{title}, #{named}, #{main}, CURRENT_TIMESTAMP,CURRENT_TIMESTAMP, #{pass}, #{monopory});
+	</insert>
+	
+	<!--  取得したidのタイトルへ続きを投稿 -->
+	<insert id="insertDetail">
+	INSERT INTO details (novels_id, named, txt, pass, create_date, updated) 
+        VALUES( #{novels_id}, #{named}, #{txt}, #{pass}, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+	</insert>
+	
+	<!-- 指定されたタイトル単位の小説を編集 -->
+	<update id="updateById">
+	UPDATE novels SET title = #{title}, named = #{named}, main = #{main}, updated = CURRENT_TIMESTAMP, pass = #{pass}, monopory = #{monopory}
+	WHERE id = #{id};
+	</update>
+	
+	<!-- 指定された投稿単位の小説を編集 -->
+	<update id="updateByDetail">
+	UPDATE details SET named = #{named}, txt = #{txt}, updated = CURRENT_TIMESTAMP, pass = #{pass}
+	WHERE id = #{id}; 
+	</update>
+	
+	<!-- 指定されたタイトル単位の小説を削除 -->
+	<delete id="deleteById">
+	DELETE FROM novels WHERE id = #{id};
+	</delete>
+	
+	<!-- 投稿単位の小説を削除 -->
+	<delete id="deleteByDetailId">
+	DELETE FROM details WHERE id = #{id};
+	</delete>
+	
+	<!-- 小説ごとにいいねできる -->
+	<insert id="setEmotes">
+	INSERT INTO emotes (id, emote, cnt) VALUES(#{id},#{emote}, #{cnt});
+	</insert>
+	<!-- タイトルごとにいいね数を取得
+	<select id="selectByEmote" resultType="com.example.mynovel.entity.Emote">
+	SELECT cnt FROM emotes e INNER JOIN details d ON e.id = d.id 
+	INNER JOIN novels n ON d.novels_id = n.id WHERE n.id= #{id}
+	</select>
+	 -->
+	 
+	<select id="selectNovelWithDetails" resultMap="NovelWithDetailsResultMap">
+	SELECT n.id AS n_id, n.title AS n_title, n.named AS n_named,
+        n.create_date AS n_create_date,n.pass AS n_pass, n.monopory AS n_monopory,
+        d.id AS d_id, d.novels_id, d.txt AS d_txt, d.create_date AS d_create_date
+    FROM novels n LEFT JOIN details d ON n.id = d.novels_id WHERE n.id = #{id}
+    ORDER BY d.create_date ASC
+	</select>
+</mapper>

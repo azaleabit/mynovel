@@ -1,0 +1,78 @@
+@charset "UTF-8";
+
+body {
+	color: #000;
+	background-color: #9fafc9;
+	background-image: url(../img/bg1.jpg);
+	background-size: 50%;
+	margin: 0px;
+}
+a:link{
+	color:#fff;
+	background-color:darksalmon;
+	text-decoration: underline;
+}
+a:hover{
+	color:rgb(189, 189, 255);
+	text-decoration: none;
+	background-color:indianred;
+}
+a:visited{
+	color:#000;
+	text-decoration: double 1px;
+}
+
+h1 {
+	color: azure;
+	font-family: 游明朝;
+	font-size: 190%;
+	text-align: center;
+	font-weight: bold;
+	margin: 15px;
+	text-shadow: 2px 2px 10px #ad463d, -2px 2px 10px #ad463d, 2px -2px 10px #ad463d,
+	 -2px -2px 10px #ad463d;
+}
+h2 {
+	color: azure;
+	font-size: 120%;
+	font-family: 游明朝;
+	text-decoration: underline;
+	font-weight: normal;
+	text-align: center;
+	margin: 0px;
+	padding : 3px;
+	text-shadow: 2px 2px 10px #ad463d, -2px 2px 10px #ad463d, 2px -2px 10px #ad463d,
+		 -2px -2px 10px #ad463d;
+}
+
+div { 
+	text-align: left; 
+	font-family: BIZ UD明朝;
+	line-height: 170%;
+	letter-spacing:0.06em;
+	margin-top:0px;
+	margin-bottom:0px;
+	margin-right:auto;
+	margin-left:auto;
+}
+
+div.txt{
+	background-color: antiquewhite;
+	opacity: 0.85;
+	padding: 70px;
+	border-radius: 30px;
+	width :70%;
+}
+
+div.footer{
+	text-align: right; 
+	text-shadow: 2px 2px 2px #e1f2ef, -2px 2px 2px #e1f2ef, 2px -2px 2px #e1f2ef,
+			 -2px -2px 2px #e1f2ef;
+}
+hr{
+	color:#000;
+	border:dashed 2px;
+	width: 80%;
+	margin-top: 20px;
+	margin-bottom: 20px;
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>編集ページ</title>
+</head>
+<body>
+	<div style="width:70%; margin: 0 auto;">
+		
+	<form th:action="${novelForm.titleDetail} ? '/update/title/' + ${novelForm.id} : '/update/detail/' + ${novelForm.nId}" 
+			th:object="${novelForm}" method="post">
+		<input type="hidden" th:field="*{id}">
+		<input th:unless="${novelForm.titleDetail}" type="hidden" th:field="*{nId}">
+		<table>
+			<tr th:if="${novelForm.titleDetail}">
+				<th>題名</th>
+				<td>
+					<input type="text" th:field="*{title}">
+				</td>
+			</tr>
+			<tr>
+				<th>作者名</th>
+				<td>
+					<input type="text" th:field="*{named}">
+				</td>
+			</tr>
+			
+			<tr th:if="${novelForm.titleDetail}">
+				<th>あらすじ</th>
+				<td><textarea rows="5" cols="60" th:field="*{main}"></textarea></td>
+			</tr>
+			
+			<tr th:unless="${novelForm.titleDetail}">
+				<th>小説内容</th>
+				<td><textarea rows="15" cols="60" th:field="*{txt}"></textarea></td>
+			</tr>
+			
+
+			<tr>
+				<th>編集用pass</th>
+				<td><input type="password" th:field="*{pass}"></td>
+			</tr>
+		</table>
+		<table>
+			<tr th:if="${novelForm.titleDetail}">
+				<th>誰かが続きを書くのを受け入れる</th>
+				<td>
+					<input type="radio" th:field="*{monopory}" value="1" checked>　受け入れる
+					<input type="radio" th:field="*{monopory}" value="0">　許可しない
+				</td>
+			</tr>
+		</table>
+		
+		<input type="submit" value="編集する">
+		
+	</form>
+	
+	<span th:text="${error}" style="color:red;">メッセージ</span><br>
+	<a th:href="@{/list}">小説一覧ページへ</a>
+	</div>
+</body>
+</html>

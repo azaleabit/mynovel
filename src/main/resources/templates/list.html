@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>小説リスト</title>
+	<link rel="stylesheet" href="css/list.css" type="text/css">
+</head>
+<body>
+	<h1><span class="cute">.:✧☾*　𝕟𝕠𝕧𝕖𝕝 𝕝𝕚𝕤𝕥 　.✦☽*</span></h1>
+	<span th:text="${message}" style="color:red;">メッセージ</span>
+	
+	<br>
+	<div style=" text-align: center;">
+		<span style="color:red;" sec:authorize="isAuthenticated()">ログイン中</span>
+	</div><br>
+	<div class="button">
+	  <a th:href="@{/form}">新規投稿</a>
+	</div>
+	
+	
+	<table th:each="toukou : ${novels}">
+		
+		<tr>
+			<th style="text-align: left;" colspan="2">
+				■　<a th:href="@{/read/{id}(id=${toukou.id})}">[[${toukou.title}]]</a>　
+				<span style="font-size: small; color: blue;" th:if="${toukou.monopory == true}">
+					！参加型小説</span>
+				<span style="font-size: small; color: red;" th:if="${toukou.monopory == false}">
+					！孤高に書く</span>
+			</th>
+				
+			<th class="named" colspan="2">							
+				<u>作者：[[${toukou.named}]]</u>
+			</th>		
+		</tr>
+		
+		<tr>
+			<td colspan="4">
+				<span th:utext="${toukou.main}" class="main"> main</span>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="4" style="text-align: right;"><span class="date">
+				CREATED：[[${#temporals.format(toukou.create_date, 'yyyy/MM/dd - HH:mm:ss')}]]
+				</span>　　　
+				<span class="date">
+				UPDATE：[[${#temporals.format(toukou.updated, 'yyyy/MM/dd - HH:mm:ss')}]]
+				</span>
+			</td>
+		</tr>
+		
+		
+		<tr>
+			<td colspan="3" style="text-align: left;" th:if="${toukou.monopory == true}">
+				<!-- 受け入れる場合表示 -->
+			<a th:href="@{/write/detail/{id}(id=${toukou.id})}">続きを書く</a>
+			</td>
+			
+			<td colspan="3" style="text-align: left;" th:if="${toukou.monopory == false}">
+				<!-- 受け入れていない場合パス認証表示 -->
+				<a th:href="@{/write/check/{id}(id=${toukou.id})}">続きを書く</a>
+			</td>
+						
+				<td class="submit">
+					<a th:href="@{/editlist/{id}(id=${toukou.id})}">編集</a>
+				</td>
+				
+				
+			<td class="submit"  th:if="${not #strings.isEmpty(toukou.pass)}" sec:authorize="!hasAuthority('ADMIN')">
+				<form th:action="@{/delete/check/{id}(id=${toukou.id})}">
+				<input type="submit" value="削除">
+				</form>
+			</td>
+				
+				<td class="submit" sec:authorize="hasAuthority('ADMIN')">
+					<!-- ADMINのみpassなしで削除可能-->
+					<form th:action="@{/delete/{id}(id=${toukou.id})}">
+					<input type="submit" value="削除">
+					</form>
+				</td>
+			
+		</tr>
+	</table>
+	<br>
+	<div class="button">
+	  <a th:href="@{/}">TOPページ</a>
+	</div>
+	<br><br>
+	
+	<div style="text-align: right;">
+		<a th:href="@{/admin}">管理者メニュー</a>
+	</div>
+</body>
+</html>

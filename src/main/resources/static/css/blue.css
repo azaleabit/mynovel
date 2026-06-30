@@ -1,0 +1,64 @@
+@charset "UTF-8";
+
+body {
+	color: #000;
+	background-color: #9fafc9;
+	background-image: url(../img/lacey.png);
+	background-repeat: repeat-y;
+	background-position: 70px 0px;
+	margin: 0px;
+}
+a:link{
+	color:#fff;
+	text-decoration: underline;
+}
+a:hover{
+	color:rgb(189, 189, 255);
+	text-decoration: none;
+	background-color:hotpink;
+}
+a:visited{
+	color:#000;
+	text-decoration: double 1px;
+}
+
+h1 {
+	font-family: 游明朝;
+	font-size: 190%;
+	text-align: center;
+	font-weight: bold;
+	margin: 15px;
+}
+h2 {
+	font-size: 120%;
+	font-family: 游明朝;
+	font-weight: normal;
+	text-align: center;
+	margin: 0px;
+	padding : 3px;
+}
+
+div { 
+	text-align: left; 
+	font-family: BIZ UD明朝;
+	line-height: 170%;
+	letter-spacing:0.06em;
+	margin-top:0px;
+	margin-bottom:0px;
+	margin-right:auto;
+	margin-left:auto;
+}
+div.txt{
+	padding: 20px;
+	width :80%;
+}
+div.footer{
+	text-align: right; 
+}
+hr{
+	color:#000;
+	border:dotted 1px;
+	width: 100%;
+	margin-top: 20px;
+	margin-bottom: 20px;
+}

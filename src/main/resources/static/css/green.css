@@ -1,0 +1,64 @@
+@charset "UTF-8";
+
+body{
+	color: #000;
+	background-color: #bfd1b8;
+	margin: 0px;
+}
+a:link{
+	color:#fff;
+	text-decoration: underline;
+}
+a:hover{
+	color:#8dc211;
+	text-decoration: none;
+	background-color:white;
+}
+a:visited{
+	color:#000;
+	text-decoration: double 1px;
+}
+
+h1{
+	font-family: 游明朝;
+	font-size: 190%;
+	text-align: center;
+	font-weight: bold;
+	margin: 15px;
+}
+h2{
+	font-size: 120%;
+	font-family: 游明朝;
+	font-weight: normal;
+	text-align: center;
+	margin: 0px;
+	padding : 3px;
+}
+
+div{ 
+	text-align: left; 
+	font-family: 游明朝;
+	line-height: 150%;
+	letter-spacing:0.06em; 
+	margin-top:0px;
+	margin-bottom:0px;
+	margin-right:auto;
+	margin-left:auto;
+
+}
+div.txt{
+	padding: 20px;
+	width :80%;
+}
+hr{
+	border: none;
+	height:32px;
+	width: 80%;
+	background-image: url("../img/lace2.png");
+	background-repeat: no-repeat;
+	background-position: center;
+}
+div.footer{
+	text-align: right; 
+	color:#52691c;
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+	xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head>
+	<meta charset="UTF-8">
+	<title>ログイン認証</title>
+</head>
+<body>
+
+	<span style="color:red;" sec:authorize="!isAuthenticated()">未ログイン</span>
+	<span style="color:red;" sec:authorize="isAuthenticated()">ログイン中</span>
+	
+	
+	<div th:if="${param.error}">
+		<p style="color:red;">IDまたはパスワードが違います</p>
+	</div>
+	
+	<div th:if="${param.logout}">
+		<p style="color:blue;">ログアウトしました</p>
+	</div>
+	
+	<form th:action="@{/authentication}" method="post" th:object="${loginForm}" sec:authorize="!hasAuthority('ADMIN')">
+		<div>
+			<label for="usernameInput">ID</label>
+			<input type="text" th:field="*{usernameInput}">
+		</div>
+		<div>
+			<label for="passwordInput">pass</label>
+			<input type="password" th:field="*{passwordInput}">
+		</div>
+		<div>
+			<input type="submit" value="ログイン">
+		</div>
+	</form>
+	
+	
+	<form th:action="@{/logout}" method="post" sec:authorize="hasAuthority('ADMIN')">
+		<input type="submit" value="ログアウト">
+	</form>
+	<a th:href="@{/}">インデックスへ</a>
+	
+	
+	
+
+</body>
+</html>

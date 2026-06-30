@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>俺の小説を読め</title>
+	<link rel="stylesheet" href="css/list.css" type="text/css">
+</head>
+<body>
+	<span style="font-size: 400%; letter-spacing:0.5em; font-weight: bolder;
+	background: -webkit-linear-gradient( 45deg,  rgb(0, 128, 255) 55%, rgb(0, 255, 0) 100% );
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;">
+		<span class="title">俺の</span>小説を読め
+	</span>
+		<br><br><br><br>
+		
+	<h2 style="text-align: center; font-size: 250%; letter-spacing:0.5em;">
+		<span class="cute">　𝓃ℯ𝓌 𝓅ℴ𝓈𝓉　</span></h2>
+	
+		<br>
+		
+	<table th:if="${top != null}">
+		<tr>
+			<td colspan="2">
+				<a th:href="@{/read/{id} (id=${top.id})}">
+				<span th:text="${top.title}" style="font-weight: bold;">最新タイトル</span>
+				</a>　
+				[[${#temporals.format(top.updated, 'yyyy/MM/dd')}]]
+			</td>
+		</tr>
+		<tr>
+			<td th:utext="${top.ss}">本文２０文字</td>
+			<td>……</td>
+		</tr>
+	</table>
+	
+	<br><br>
+	
+	<div class="button">
+	  <a th:href="@{/form}">新規投稿</a>
+	</div>
+	
+	<br><br>
+	
+	<div class="button">
+	  <a th:href="@{/list}">一覧を見る</a>
+	</div>
+
+	<br><br><br><br>
+	
+	<div style="text-align: right;">
+		<span style="color:red;" sec:authorize="isAuthenticated()">ログイン中</span><br>
+		<a th:href="@{/admin}">管理者メニュー</a>
+	</div>
+	
+</body>
+</html>

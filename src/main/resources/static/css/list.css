@@ -1,0 +1,144 @@
+@charset "UTF-8";
+
+body{
+	color:#575757;
+}
+.title{
+	text-emphasis-position: over left;
+	writing-mode: vertical-lr;
+	background: -webkit-linear-gradient( 0deg,  rgb(255, 0, 128) 20%, rgb(128, 128, 255) 100% );
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
+}
+
+table{
+	border-spacing:0px;
+	border:solid 1px #8c8c8c;
+	width:75%;
+	margin-right:auto;
+	margin-left:auto;
+	margin-top:30px;
+	margin-bottom:30px;
+	padding:10px;
+}
+
+a:link{
+	color: #000;
+	padding:0px;
+	display: inline-block;
+	background-image: repeating-linear-gradient(45deg, transparent 0 3px, #a0ff5c 2px 6px);
+	background-repeat: no-repeat;
+	background-size: 100% 10px;
+	background-position: left 0 bottom 0px;
+	}
+a:hover{
+	color:#000;
+	background: linear-gradient(to right, #b8d9ff 0%, #ff96c4 100%);
+}
+
+
+a:visited{
+	color:#000;
+	text-decoration: none;
+	background-color:white;
+}
+
+.date{
+	color:#8c8c8c;
+}
+
+.main{
+	margin: 10px;
+}
+.submit{
+	width:50px;
+}
+.named{
+	width: 250px;
+	text-align: right;
+}
+h1{
+	font-size: 300%;
+	text-align: center;
+}
+.cute{
+	position: relative; /* 擬似要素の基準にする */
+	padding: 20px;
+	color: #000; /* テキストの色 */
+	font-weight: bold;
+	text-shadow:
+	          1px 1px 2px #fff, -1px -1px 2px #fff,
+	         -1px 1px 2px #fff,  1px -1px 2px #fff,
+	          1px 0px 2px #fff, -1px  0px 2px #fff,
+	          0px 1px 2px #fff,  0px -1px 2px #fff;
+	
+}
+
+.cute::before{
+	/*
+	display: inline-block;
+	background-image: repeating-linear-gradient(90deg, transparent 0 3px, #a0ff5c 2px 6px);
+	background-repeat: no-repeat;
+	background-size: 100% 50%;
+	background-position: left 0 bottom 0px;
+	*/
+	content: "";
+	position: absolute;
+	top: 0; left: 0; right: 0; bottom: 0;
+	z-index: -1; /* テキストの背面に配置 */
+
+	/* 前回のグラデーション背景 */
+	background: linear-gradient(to right, #bffffc 0%, #b8d9ff 20%, #ff96c4 60%, #fcffad 100%);
+
+	/* マスクを適用 */
+	-webkit-mask-image: repeating-linear-gradient(
+	  90deg, #000, #000 3px, transparent 5px, transparent 8px
+	);
+	mask-image: repeating-linear-gradient(
+	  90deg, #000, #000 3px, transparent 5px, transparent 8px
+	);
+	border-radius: 100px;
+}
+
+
+
+.button a {
+    position: relative;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 0 auto;
+    border-radius: 10px;
+    max-width: 250px;
+    padding: 10px 25px;
+    font-family: "Noto Sans Japanese";
+    color: #fff;
+    line-height: 1.8;
+    text-decoration: none;
+    transition: 0.3s ease-in-out;
+    font-weight: 500;
+    background: linear-gradient(270deg, #3bade3 0%, #576fe6 25%, #9844b7 51%, #ff357f 100%);
+    background-position: 1% 50%;
+    background-size: 200% auto;
+    transition: all 0.3s ease-out;
+}
+.button a:hover {
+    color: #fff;
+    background-position: 99% 50%;
+    transform: scale(1.05);
+    /*ボックスの影*/  
+    box-shadow: 0 15px 15px rgba(87,111,230,0.4);
+}
+.button a:after {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-top: 3px solid #fff;
+    border-right: 3px solid #fff;
+    transform: rotate(45deg) translateY(-50%);
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    border-radius: 1px;
+    transition: 0.3s ease-in-out;
+}

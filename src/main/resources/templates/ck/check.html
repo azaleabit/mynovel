@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>パスワード認証</title>
+</head>
+<body>
+	<p>設定したパスワードを入力してください</p>
+	<form th:action="${novelUpCK.titleDetail} ? @{/update/checked/{id}(id=*{id})} : 
+					@{/update/checked/detail/{id}(id=*{id})}" th:object="${novelUpCK}" method="post">
+		<input type="hidden" th:field="*{id}">
+		<input type="password" th:field="*{pass}">
+		
+		<input type="submit" value="認証">
+	</form>
+	<br>
+	<span th:text="${error}" style="color:red;">メッセージ</span>
+	<br>
+	<a th:href="@{/list}">戻る</a>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+	<title>[[*{novel.title}]]</title>
+	<link rel="stylesheet" href="../css/theme.css" type="text/css" title="main" class="theme-style" id="main-theme" disabled>
+	<link rel="stylesheet" href="../css/green.css" type="text/css" title="green" class="theme-style" id="green-theme" disabled>
+	<link rel="stylesheet" href="../css/pink.css" type="text/css" title="pink" class="theme-style" id="pink-theme" disabled>
+	<link rel="stylesheet" href="../css/gray.css" type="text/css" title="gray" class="theme-style" id="gray-theme" disabled>
+	<link rel="stylesheet" href="../css/blue.css" type="text/css" title="blue" class="theme-style" id="blue-theme" disabled>
+	<link rel="stylesheet" href="../css/flower1.css" type="text/css" title="flower1" class="theme-style" id="flower1-theme" disabled>
+	<link rel="stylesheet" href="../css/crown.css" type="text/css" title="crown" class="theme-style" id="crown-theme" disabled>
+	<link rel="stylesheet" href="../css/vintage.css" type="text/css" title="vintage" class="theme-style" id="vintage-theme" disabled>
+</head>
+	
+<body class="main">
+	<button id="toggleButton" style="
+	border: dotted 1px #fff; background-color: white;
+	color: #2f4f4f;
+	border-radius: 15px;
+	text-decoration: none; ">▼</button>
+		<div id="content" style="display: none;">
+			<button id="toggle-main">主</button>
+			<button id="toggle-green">緑</button>
+			<button id="toggle-pink">桃</button>
+			<button id="toggle-gray">灰</button>
+			<button id="toggle-blue">紺</button>
+			<button id="toggle-flower1">花</button>
+			<button id="toggle-crown">王</button>
+			<button id="toggle-vintage">懐</button>
+		</div>
+		
+	<script src="../css/theme.js"></script>
+	
+	
+	<hr>
+		<h1 th:text="${novel.title}"></h1>
+		<h2 th:text="${novel.named}"></h2>
+	<hr>
+		<div class="txt">
+			<div th:each="honbun : ${novel.details}">
+				<div th:utext="${honbun.txt}">honbun</div>
+			</div>
+		</div>
+		
+	<hr>
+	<div class="footer">
+	Copyright (c) [[*{novel.named}]] All rights reserved.
+	</div>
+
+	<div style="text-align: center;">
+		<a th:href="@{/list}">小説一覧へ戻る</a>
+	</div>
+</body>
+</html>
